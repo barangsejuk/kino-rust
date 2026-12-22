@@ -18,10 +18,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi
-      - name: Install cargo-ndk & Gradle
-        run: |
-          cargo install cargo-ndk --locked
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends gradle
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
       - name: Build Rust kino-ffi for Android
         run: |
           mkdir -p android/app/src/main/jniLibs
