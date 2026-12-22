@@ -1,0 +1,27 @@
+name: Kino
+options:
+  bundleIdPrefix: io.barangsejuk
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  Kino:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: io.barangsejuk.kino
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/KinoBridge.h
+        LIBRARY_SEARCH_PATHS:
+          - $(inherited)
+          - $(PROJECT_DIR)/Libs
+        OTHER_LDFLAGS:
+          - $(inherited)
+          - -lkino_ffi
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""

@@ -1,0 +1,13 @@
+target/
+data/
+library/
+kino-desktop/target/
+android/.gradle/
+android/app/build/
+android/app/src/main/jniLibs/
+ios/Libs/
+ios/build/
+ios/Kino.xcodeproj/
+Payload/
+*.ipa
+*.apk

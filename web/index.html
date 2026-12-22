@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kino — Cinema, Stremio, Manga &amp; Comics</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#discover" class="brand" data-nav="discover" aria-label="Kino Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="var(--accent)" />
+          <path d="M20 17v30h7V35l13 12h9L33 32l15-15h-9L27 29V17h-7z" fill="#ffffff" />
+        </svg>
+        <span class="brand-name">Kino</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <button class="nav-btn active" data-nav="discover">Discover</button>
+        <button class="nav-btn" data-nav="movies">Movies</button>
+        <button class="nav-btn" data-nav="series">Series</button>
+        <button class="nav-btn" data-nav="anime">Anime</button>
+        <button class="nav-btn" data-nav="manga">Manga</button>
+        <button class="nav-btn" data-nav="comics">Comics</button>
+        <button class="nav-btn" data-nav="addons">Stremio Addons</button>
+      </nav>
+
+      <form class="search-form" id="global-search-form" role="search">
+        <input
+          type="search"
+          id="global-search-input"
+          class="search-input"
+          placeholder="Search movies, series, manga..."
+          aria-label="Search media"
+        />
+        <button type="submit" class="btn btn-ghost">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="main-shell" id="app-main">
+    <!-- Hero Spotlight -->
+    <section class="hero" id="hero-section" hidden>
+      <div class="hero-backdrop" id="hero-backdrop"></div>
+      <div class="hero-content">
+        <span class="pill" id="hero-badge">Featured</span>
+        <h1 class="hero-title" id="hero-title">Kino</h1>
+        <p class="hero-desc" id="hero-desc"></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="hero-open-btn">Open Details</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic View Container -->
+    <div id="view-container"></div>
+  </main>
+
+  <!-- Media Details & Streams Modal -->
+  <dialog class="modal" id="detail-modal" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="detail-close" aria-label="Close details">&times;</button>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Manga & Comic Reader Overlay -->
+  <div class="reader-overlay" id="reader-overlay" hidden>
+    <div class="reader-toolbar">
+      <div class="reader-left">
+        <button class="btn btn-ghost" id="reader-exit">Back</button>
+        <span class="reader-title" id="reader-title">Reader</span>
+      </div>
+      <div class="reader-controls">
+        <select id="reader-chapter-select" class="select-input" aria-label="Chapter"></select>
+        <select id="reader-mode-select" class="select-input" aria-label="Reading mode">
+          <option value="vertical">Vertical Webtoon</option>
+          <option value="rtl">Manga (Right to Left)</option>
+          <option value="ltr">Comic (Left to Right)</option>
+        </select>
+        <button class="btn btn-ghost" id="reader-prev" title="Previous page">Prev</button>
+        <span class="reader-page-counter" id="reader-counter">1 / 1</span>
+        <button class="btn btn-ghost" id="reader-next" title="Next page">Next</button>
+      </div>
+    </div>
+    <div class="reader-stage" id="reader-stage" tabindex="0"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

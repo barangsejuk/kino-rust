@@ -1,0 +1,15 @@
+[package]
+name = "kino-ffi"
+version = "0.1.0"
+edition = "2021"
+description = "C and JNI bridge for embedding Kino Rust server in mobile and TV apps"
+
+[lib]
+name = "kino_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+kino-server = { path = "../kino-server" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"

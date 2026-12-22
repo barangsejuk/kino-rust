@@ -1,0 +1,20 @@
+[package]
+name = "kino-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Kino Desktop App for Windows (Rust + WebView2)"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+kino-server = { path = "../kino-server" }
+tauri = { version = "2", features = [] }
+directories = "5"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

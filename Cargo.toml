@@ -1,0 +1,8 @@
+[workspace]
+members = [
+    "kino-core",
+    "kino-server",
+    "kino-ffi",
+]
+exclude = ["kino-desktop"]
+resolver = "2"
